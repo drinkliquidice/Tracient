@@ -70,7 +70,7 @@ export const NavMenu: Component<{
             <Show when={open()}>
                 <div
                     role="menu"
-                    class="absolute left-0 top-full mt-3 min-w-56 bg-surface border border-text/10 rounded-sm shadow-2xl py-1.5 z-50"
+                    class="absolute left-0 top-full mt-3 min-w-56 bg-surface border border-text/25 rounded-sm shadow-2xl py-1.5 z-50"
                 >
                     <For each={links()}>
                         {(link) => {
@@ -83,8 +83,8 @@ export const NavMenu: Component<{
                                     role="menuitem"
                                     class="block px-4 py-2.5 font-mono text-xs tracking-widest uppercase transition-colors"
                                     classList={{
-                                        'bg-accent/20 text-text': active(),
-                                        'text-text/55 hover:bg-accent/10 hover:text-text': !active(),
+                                        'bg-accent/30 text-text font-semibold': active(),
+                                        'text-text/85 hover:bg-accent/15 hover:text-text': !active(),
                                     }}
                                     onClick={close}
                                 >
@@ -137,12 +137,12 @@ export const AppHeader: Component<{
 
             <Show when={showAuth()}>
                 <div class="z-10 flex items-center gap-4 px-6">
-                    <span class="font-mono text-lg tracking-[0.15em] text-text/60">
+                    <span class="font-mono text-lg tracking-[0.15em] text-text/85">
                         ADMIN
                     </span>
-                    <div class="w-px h-4 bg-text/15" />
+                    <div class="w-px h-4 bg-text/30" />
                     <span
-                        class="font-mono text-l tracking-[0.15em] text-text/60 hover:text-text transition-colors cursor-pointer"
+                        class="font-mono text-l tracking-[0.15em] text-text/85 hover:text-text transition-colors cursor-pointer"
                         onClick={handleLogout}
                     >
                         LOG OUT

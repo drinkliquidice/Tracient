@@ -33,7 +33,7 @@ const CopyRow: Component<{
     });
 
     return (
-        <div class="flex items-center gap-4 px-3 py-3 border border-text/8 rounded-sm bg-bg/40">
+        <div class="flex items-center gap-4 px-3 py-3 border border-text/20 rounded-sm bg-bg/60">
             <div class="p-1.5 bg-white rounded-sm shrink-0">
                 <img
                     src={qrUrl()}
@@ -45,24 +45,24 @@ const CopyRow: Component<{
                 <div class="flex items-center gap-2">
                     <span class="font-mono text-sm text-text tracking-wide">{label()}</span>
                     <span
-                        class="font-mono text-[10px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm border"
+                        class="font-mono text-[10px] font-semibold tracking-widest uppercase px-1.5 py-0.5 rounded-sm border"
                         classList={{
-                            'text-accent border-accent/30 bg-accent/10': props.copy.checkedOut,
-                            'text-text/40 border-text/15': !props.copy.checkedOut,
+                            'text-blue-300 border-accent/50 bg-accent/15': props.copy.checkedOut,
+                            'text-text/75 border-text/25': !props.copy.checkedOut,
                         }}
                     >
                         {props.copy.checkedOut ? 'Out' : 'In'}
                     </span>
                 </div>
-                <span class="font-mono text-[10px] text-text/30 tracking-wide truncate">
+                <span class="font-mono text-[10px] text-text/70 tracking-wide truncate">
                     {qrPayload()}
                 </span>
-                <div class="flex gap-3 font-mono text-[10px] text-text/35 tracking-wide">
+                <div class="flex gap-3 font-mono text-[10px] text-text/75 tracking-wide">
                     <span>Out {formatDate(props.copy.checkOutTime)}</span>
                     <span>In {formatDate(props.copy.checkInTime)}</span>
                 </div>
                 <Show when={props.copy.checkedOut && props.copy.borrowedByMemberName}>
-                    <span class="font-mono text-[10px] text-text/40 tracking-wide truncate">
+                    <span class="font-mono text-[10px] text-text/80 tracking-wide truncate">
                         With {formatLastFirst(props.copy.borrowedByMemberName!)}
                     </span>
                 </Show>
@@ -71,19 +71,19 @@ const CopyRow: Component<{
                 <Show when={props.copy.checkedOut && props.onCheckIn}>
                     <button
                         type="button"
-                        class="px-2.5 py-1.5 border border-blue-400/30 rounded-sm font-mono text-[10px] tracking-widest uppercase text-blue-400 hover:bg-blue-400/10 transition-colors disabled:opacity-40 flex items-center justify-center min-w-16"
+                        class="px-2.5 py-1.5 border border-sky-400/60 rounded-sm font-mono font-semibold text-[10px] tracking-widest uppercase text-sky-300 hover:bg-sky-400/15 transition-colors disabled:opacity-40 flex items-center justify-center min-w-16"
                         onClick={props.onCheckIn}
                         disabled={props.checkingIn}
                     >
                         {props.checkingIn
-                            ? <span class="w-3 h-3 border-2 border-blue-400/20 border-t-blue-400 rounded-full animate-spin" />
+                            ? <span class="w-3 h-3 border-2 border-sky-300/30 border-t-sky-300 rounded-full animate-spin" />
                             : 'Check In'
                         }
                     </button>
                 </Show>
                 <button
                     type="button"
-                    class="px-2.5 py-1.5 border border-text/10 rounded-sm font-mono text-[10px] tracking-widest uppercase text-text/50 hover:text-text hover:border-accent/40 transition-colors"
+                    class="px-2.5 py-1.5 border border-text/25 rounded-sm font-mono text-[10px] tracking-widest uppercase text-text/80 hover:text-text hover:border-accent/60 transition-colors"
                     onClick={() => openQrImageTab(qrPayload(), label())}
                 >
                     PNG
@@ -192,19 +192,19 @@ export const AssetModal: Component<{
             data-backdrop="true"
             onClick={handleBackdrop}
         >
-            <div class="flex flex-col gap-0 bg-surface border border-text/10 rounded-sm shadow-2xl w-full max-w-3xl max-h-[90vh]">
+            <div class="flex flex-col gap-0 bg-surface border border-text/20 rounded-sm shadow-2xl w-full max-w-3xl max-h-[90vh]">
 
-                <div class="flex items-center justify-between px-7 py-5 border-b border-text/8 shrink-0">
+                <div class="flex items-center justify-between px-7 py-5 border-b border-text/15 shrink-0">
                     <div class="flex flex-col gap-0.5 min-w-0">
                         <span class="font-mono font-bold text-sm tracking-widest text-text uppercase truncate">
                             {props.asset.name}
                         </span>
-                        <span class="font-mono text-xs text-text/35 tracking-wide">
+                        <span class="font-mono text-xs text-text/75 tracking-wide">
                             {props.asset.currentQuantity}/{props.asset.totalQuantity} available · {copies().length} copies
                         </span>
                     </div>
                     <button
-                        class="font-mono text-xs tracking-widest text-text/40 hover:text-text transition-colors uppercase shrink-0"
+                        class="font-mono text-xs tracking-widest text-text/75 hover:text-text transition-colors uppercase shrink-0"
                         onClick={props.onClose}
                     >
                         Close
@@ -214,11 +214,11 @@ export const AssetModal: Component<{
                 <div class="grid grid-cols-2 gap-0 min-h-0 overflow-hidden flex-1">
 
                     {/* LEFT — Group edit */}
-                    <div class="flex flex-col gap-4 px-7 py-7 border-r border-text/8 overflow-y-auto">
-                        <span class="font-mono text-xs tracking-widest text-text/40 uppercase">Asset Group</span>
+                    <div class="flex flex-col gap-4 px-7 py-7 border-r border-text/15 overflow-y-auto">
+                        <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Asset Group</span>
 
                         <div class="flex flex-col gap-1">
-                            <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Name</label>
+                            <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Name</label>
                             <input
                                 class={inputBase}
                                 value={name()}
@@ -228,7 +228,7 @@ export const AssetModal: Component<{
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Asset Code</label>
+                            <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Asset Code</label>
                             <input
                                 class={inputBase}
                                 value={assetCode()}
@@ -238,7 +238,7 @@ export const AssetModal: Component<{
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Total Quantity</label>
+                            <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Total Quantity</label>
                             <input
                                 class={inputBase}
                                 value={totalQuantity()}
@@ -247,14 +247,14 @@ export const AssetModal: Component<{
                                 onInput={e => setTotalQuantity(Number(e.currentTarget.value))}
                                 disabled={saving()}
                             />
-                            <p class="font-mono text-[10px] text-text/30 tracking-wide mt-1">
+                            <p class="font-mono text-[10px] text-text/70 tracking-wide mt-1">
                                 Changing quantity adds or removes available copies.
                             </p>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Current Available</label>
-                            <div class="w-full bg-bg/40 border border-text/8 rounded-sm px-6 py-7 font-mono text-text">
+                            <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Current Available</label>
+                            <div class="w-full bg-bg/60 border border-text/20 rounded-sm px-6 py-7 font-mono text-text">
                                 {props.asset.currentQuantity} / {props.asset.totalQuantity}
                             </div>
                         </div>
@@ -264,7 +264,7 @@ export const AssetModal: Component<{
                                 type="button"
                                 role="checkbox"
                                 aria-checked={deleteAsset()}
-                                class="w-4 h-4 rounded-sm border border-text/20 flex items-center justify-center transition-colors shrink-0"
+                                class="w-4 h-4 rounded-sm border border-text/35 flex items-center justify-center transition-colors shrink-0"
                                 classList={{
                                     'bg-accent border-accent': deleteAsset(),
                                     'bg-transparent': !deleteAsset(),
@@ -287,10 +287,10 @@ export const AssetModal: Component<{
                         </div>
 
                         {saveError() && (
-                            <p class="font-mono text-xs text-red-400/80 tracking-wide">{saveError()}</p>
+                            <p class="font-mono text-xs text-red-400 tracking-wide">{saveError()}</p>
                         )}
                         {saveSuccess() && (
-                            <p class="font-mono text-xs text-accent/80 tracking-wide">Saved successfully.</p>
+                            <p class="font-mono text-xs text-blue-300 tracking-wide">Saved successfully.</p>
                         )}
 
                         <button
@@ -308,10 +308,10 @@ export const AssetModal: Component<{
                     {/* RIGHT — Individual copies */}
                     <div class="flex flex-col gap-3 px-7 py-7 min-h-0 overflow-hidden">
                         <div class="flex items-center justify-between shrink-0">
-                            <span class="font-mono text-xs tracking-widest text-text/40 uppercase">Copies</span>
+                            <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Copies</span>
                             <button
                                 type="button"
-                                class="font-mono text-[10px] tracking-widest uppercase text-text/40 hover:text-text transition-colors disabled:opacity-40"
+                                class="font-mono text-[10px] font-semibold tracking-widest uppercase text-text/75 hover:text-text transition-colors disabled:opacity-40"
                                 onClick={handlePrintAll}
                                 disabled={copies().length === 0}
                             >
@@ -319,14 +319,14 @@ export const AssetModal: Component<{
                             </button>
                         </div>
                         <Show when={checkInError()}>
-                            <p class="font-mono text-xs text-red-400/80 tracking-wide shrink-0">{checkInError()}</p>
+                            <p class="font-mono text-xs text-red-400 tracking-wide shrink-0">{checkInError()}</p>
                         </Show>
                         <div class="flex-1 overflow-y-auto min-h-0 flex flex-col gap-2">
                             <Show
                                 when={copies().length > 0}
                                 fallback={
                                     <div class="flex-1 flex items-center justify-center">
-                                        <span class="font-mono text-xs text-text/25 tracking-widest uppercase">No copies</span>
+                                        <span class="font-mono text-xs text-text/65 tracking-widest uppercase">No copies</span>
                                     </div>
                                 }
                             >
@@ -368,41 +368,41 @@ export const AssetCard: Component<{ asset: OrganizationAssetData; onClick: () =>
 
     return (
         <div
-            class="flex items-center justify-between px-4 py-3 mx-1 bg-surface border border-text/8 rounded-sm hover:border-accent/40 hover:bg-accent/5 transition-all duration-150 group cursor-pointer"
+            class="flex items-center justify-between px-4 py-3 mx-1 bg-surface border border-text/20 rounded-sm hover:border-accent/60 hover:bg-accent/10 transition-all duration-150 group cursor-pointer"
             onClick={props.onClick}
         >
             <div class="flex flex-col gap-0.5 min-w-0">
                 <span class="font-mono text-sm tracking-wide text-text group-hover:text-text transition-colors truncate">
                     {props.asset.name}
                 </span>
-                <span class="font-mono text-xs text-text/30 tracking-wide truncate">
+                <span class="font-mono text-xs text-text/75 tracking-wide truncate">
                     {props.asset.assetCode}
                 </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono text-xs text-text/40 tracking-wide">
+                <span class="font-mono text-xs font-semibold text-text/80 tracking-wide">
                     {props.asset.currentQuantity}/{props.asset.totalQuantity}
                 </span>
                 {latestActivity()
                     ? (
                         <>
-                            <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+                            <span class="font-mono text-xs font-semibold text-text/70 tracking-widest uppercase">
                                 {latestActivity()!.label}
                             </span>
-                            <span class="font-mono text-xs text-text/40 tracking-wide">
+                            <span class="font-mono text-xs text-text/80 tracking-wide">
                                 {formatDate(latestActivity()!.date)}
                             </span>
                         </>
                     )
                     : (
-                        <span class="font-mono text-xs text-text/40 tracking-wide">Never</span>
+                        <span class="font-mono text-xs text-text/70 tracking-wide">Never</span>
                     )
                 }
                 <div
                     class="w-1.5 h-1.5 rounded-full"
                     classList={{
                         'bg-accent': props.asset.currentQuantity < props.asset.totalQuantity,
-                        'bg-text/20': props.asset.currentQuantity >= props.asset.totalQuantity,
+                        'bg-text/35': props.asset.currentQuantity >= props.asset.totalQuantity,
                     }}
                     title={props.asset.currentQuantity < props.asset.totalQuantity ? 'Checked out' : 'All in'}
                 />
@@ -449,7 +449,7 @@ export const AddAssetForm: Component<{ orgId: string; onAdd: (data: AddAssetForm
     return (
         <div class="flex flex-col gap-3 mx-3 py-2">
             <div class="flex flex-col gap-1">
-                <label class="font-mono text-xs tracking-widest text-text/40 uppercase">Name</label>
+                <label class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Name</label>
                 <input
                     class={inputBase}
                     placeholder="Book"
@@ -459,7 +459,7 @@ export const AddAssetForm: Component<{ orgId: string; onAdd: (data: AddAssetForm
                 />
             </div>
             <div class="flex flex-col gap-1">
-                <label class="font-mono text-xs tracking-widest text-text/40 uppercase">Asset Code</label>
+                <label class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Asset Code</label>
                 <input
                     class={inputBase}
                     placeholder="BK-001"
@@ -469,7 +469,7 @@ export const AddAssetForm: Component<{ orgId: string; onAdd: (data: AddAssetForm
                 />
             </div>
             <div class="flex flex-col gap-1">
-                <label class="font-mono text-xs tracking-widest text-text/40 uppercase">Total Quantity</label>
+                <label class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Total Quantity</label>
                 <input
                     class={inputBase}
                     type="number"
@@ -478,7 +478,7 @@ export const AddAssetForm: Component<{ orgId: string; onAdd: (data: AddAssetForm
                     onInput={e => setTotalQuantity(parseInt(e.currentTarget.value) || 1)}
                     disabled={loading()}
                 />
-                <p class="font-mono text-[10px] text-text/30 tracking-wide mt-1">
+                <p class="font-mono text-[10px] text-text/75 tracking-wide mt-1">
                     Creates one QR code per copy.
                 </p>
             </div>
@@ -557,7 +557,7 @@ export const AddAssetsCsvForm: Component<{
 
     return (
         <div class="flex flex-col gap-3 mx-3 py-2">
-            <p class="font-mono text-xs text-text/40 tracking-wide leading-relaxed">
+            <p class="font-mono text-xs text-text/80 tracking-wide leading-relaxed">
                 Required columns: asset_code, asset_name, total_quantity. Extra columns (e.g. borrowed notes) are ignored. Each row creates a group with one QR per copy.
             </p>
 
@@ -572,13 +572,13 @@ export const AddAssetsCsvForm: Component<{
 
             {csvFile()
                 ? (
-                    <div class="flex items-center justify-between gap-3 w-full px-3 py-2.5 border border-text/10 rounded-sm">
+                    <div class="flex items-center justify-between gap-3 w-full px-3 py-2.5 border border-text/25 rounded-sm bg-bg/60">
                         <span class="font-mono text-sm text-text truncate">{csvFile()!.name}</span>
                         <button
                             type="button"
                             onClick={clearFile}
                             disabled={loading()}
-                            class="font-mono text-xs tracking-widest text-text/40 hover:text-text uppercase disabled:opacity-50"
+                            class="font-mono text-xs tracking-widest text-text/75 hover:text-text uppercase disabled:opacity-50"
                         >
                             Clear
                         </button>
@@ -589,7 +589,7 @@ export const AddAssetsCsvForm: Component<{
                         type="button"
                         onClick={() => fileInputRef?.click()}
                         disabled={loading()}
-                        class="flex items-center gap-3 w-full px-3 py-2.5 border border-dashed border-text/15 rounded-sm font-mono text-sm text-text/40 hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
+                        class="flex items-center gap-3 w-full px-3 py-2.5 border border-dashed border-text/30 rounded-sm font-mono text-sm text-text/80 hover:border-accent hover:text-accent transition-colors disabled:opacity-50"
                     >
                         Upload assets CSV
                     </button>

@@ -406,14 +406,14 @@ const PrintQrPage: Component = () => {
             <Show when={!loading() && !error() && meta()}>
                 <div class="flex-1 grid grid-cols-1 lg:grid-cols-[minmax(280px,380px)_1fr] min-h-0">
                     {/* Selection panel */}
-                    <div class="no-print flex flex-col border-r border-text/8 min-h-0 max-h-[calc(100vh-5rem)]">
-                        <div class="px-5 py-5 border-b border-text/8 flex flex-col gap-4">
+                    <div class="no-print flex flex-col border-r border-text/15 min-h-0 max-h-[calc(100vh-5rem)]">
+                        <div class="px-5 py-5 border-b border-text/15 flex flex-col gap-4">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex flex-col gap-0.5 min-w-0">
                                     <span class="font-mono font-bold text-sm tracking-widest uppercase truncate">
                                         {meta()!.name}
                                     </span>
-                                    <span class="font-mono text-xs text-text/35 tracking-wide">
+                                    <span class="font-mono text-xs text-text/75 tracking-wide">
                                         {selectedItems().length} selected · {pages().length || 0}{' '}
                                         {unitLabel()}{pages().length === 1 ? '' : 's'}
                                     </span>
@@ -429,28 +429,28 @@ const PrintQrPage: Component = () => {
                             </div>
 
                             <div class="flex flex-col gap-1.5">
-                                <span class="font-mono text-[10px] tracking-widest uppercase text-text/35">
+                                <span class="font-mono text-[10px] font-semibold tracking-widest uppercase text-text/80">
                                     Paper
                                 </span>
-                                <div class="flex items-center border border-text/10 rounded-sm overflow-hidden">
+                                <div class="flex items-center border border-text/25 bg-surface rounded-sm overflow-hidden">
                                     <button
                                         type="button"
                                         class="flex-1 px-3 py-2 font-mono text-xs tracking-widest uppercase transition-colors"
                                         classList={{
-                                            'bg-accent text-text': paper() === 'a4',
-                                            'bg-transparent text-text/35 hover:text-text/60': paper() !== 'a4',
+                                            'bg-accent text-text font-semibold': paper() === 'a4',
+                                            'bg-transparent text-text/75 hover:text-text': paper() !== 'a4',
                                         }}
                                         onClick={() => setPaper('a4')}
                                     >
                                         A4 sheet
                                     </button>
-                                    <div class="w-px h-4 bg-text/10" />
+                                    <div class="w-px h-4 bg-text/25" />
                                     <button
                                         type="button"
                                         class="flex-1 px-3 py-2 font-mono text-xs tracking-widest uppercase transition-colors"
                                         classList={{
-                                            'bg-accent text-text': paper() === 'ql800',
-                                            'bg-transparent text-text/35 hover:text-text/60': paper() !== 'ql800',
+                                            'bg-accent text-text font-semibold': paper() === 'ql800',
+                                            'bg-transparent text-text/75 hover:text-text': paper() !== 'ql800',
                                         }}
                                         onClick={() => setPaper('ql800')}
                                     >
@@ -459,25 +459,25 @@ const PrintQrPage: Component = () => {
                                 </div>
                             </div>
 
-                            <div class="flex items-center border border-text/10 rounded-sm overflow-hidden">
+                            <div class="flex items-center border border-text/25 bg-surface rounded-sm overflow-hidden">
                                 <button
                                     type="button"
                                     class="flex-1 px-3 py-2 font-mono text-xs tracking-widest uppercase transition-colors"
                                     classList={{
-                                        'bg-accent text-text': kind() === 'members',
-                                        'bg-transparent text-text/35 hover:text-text/60': kind() !== 'members',
+                                        'bg-accent text-text font-semibold': kind() === 'members',
+                                        'bg-transparent text-text/75 hover:text-text': kind() !== 'members',
                                     }}
                                     onClick={() => { setKind('members'); setQuery(''); }}
                                 >
                                     Members ({members().length})
                                 </button>
-                                <div class="w-px h-4 bg-text/10" />
+                                <div class="w-px h-4 bg-text/25" />
                                 <button
                                     type="button"
                                     class="flex-1 px-3 py-2 font-mono text-xs tracking-widest uppercase transition-colors"
                                     classList={{
-                                        'bg-accent text-text': kind() === 'assets',
-                                        'bg-transparent text-text/35 hover:text-text/60': kind() !== 'assets',
+                                        'bg-accent text-text font-semibold': kind() === 'assets',
+                                        'bg-transparent text-text/75 hover:text-text': kind() !== 'assets',
                                     }}
                                     onClick={() => { setKind('assets'); setQuery(''); }}
                                 >
@@ -486,26 +486,26 @@ const PrintQrPage: Component = () => {
                             </div>
 
                             <input
-                                class="w-full bg-surface border border-text/10 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
+                                class="w-full bg-surface border border-text/25 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
                                 type="search"
                                 placeholder={kind() === 'members' ? 'Search members…' : 'Search assets…'}
                                 value={query()}
                                 onInput={e => setQuery(e.currentTarget.value)}
                             />
 
-                            <div class="flex items-center gap-3 font-mono text-[10px] tracking-widest uppercase text-text/40">
+                            <div class="flex items-center gap-3 font-mono text-[10px] font-semibold tracking-widest uppercase text-text/80">
                                 <button type="button" class="hover:text-text transition-colors" onClick={selectAllFiltered}>
                                     Select shown
                                 </button>
-                                <span class="text-text/15">|</span>
+                                <span class="text-text/35">|</span>
                                 <button type="button" class="hover:text-text transition-colors" onClick={clearFiltered}>
                                     Clear shown
                                 </button>
-                                <span class="text-text/15">|</span>
+                                <span class="text-text/35">|</span>
                                 <button type="button" class="hover:text-text transition-colors" onClick={clearAll}>
                                     Clear all
                                 </button>
-                                <span class="ml-auto text-text/30 normal-case tracking-wide">
+                                <span class="ml-auto text-text/75 normal-case tracking-wide">
                                     {selectedInView()}/{filtered().length}
                                 </span>
                             </div>
@@ -516,7 +516,7 @@ const PrintQrPage: Component = () => {
                                 when={filtered().length > 0}
                                 fallback={
                                     <div class="flex-1 flex items-center justify-center py-10">
-                                        <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+                                        <span class="font-mono text-xs text-text/70 tracking-widest uppercase">
                                             {catalog().length === 0 ? 'Nothing to print' : 'No matches'}
                                         </span>
                                     </div>
@@ -526,9 +526,9 @@ const PrintQrPage: Component = () => {
                                     {(item) => (
                                         <button
                                             type="button"
-                                            class="flex items-center gap-3 px-3 py-2.5 border border-text/8 rounded-sm text-left hover:border-accent/40 hover:bg-accent/5 transition-all"
+                                            class="flex items-center gap-3 px-3 py-2.5 bg-surface border border-text/20 rounded-sm text-left hover:border-accent/60 hover:bg-accent/10 transition-all"
                                             classList={{
-                                                'border-accent/40 bg-accent/10': !!selected()[item.key],
+                                                'border-accent/60 bg-accent/15': !!selected()[item.key],
                                             }}
                                             onClick={() => toggle(item.key)}
                                         >
@@ -536,7 +536,7 @@ const PrintQrPage: Component = () => {
                                             <div class="flex flex-col gap-0.5 min-w-0 flex-1">
                                                 <span class="font-mono text-sm text-text truncate">{item.name}</span>
                                                 <Show when={item.groupLabel}>
-                                                    <span class="font-mono text-[10px] text-text/30 truncate">
+                                                    <span class="font-mono text-[10px] text-text/75 truncate">
                                                         {item.groupLabel}
                                                     </span>
                                                 </Show>

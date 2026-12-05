@@ -99,7 +99,7 @@ const SideBrandCard: Component = () => (
             {/* Copyright — bottom */}
             <div class="z-10">
                 <div class="h-px bg-text/15 mb-4" />
-                <p class="font-mono text-[0.6rem] tracking-[0.15em] text-text/30" style={{ "padding-left": "0.5rem" }}>
+                <p class="font-mono text-[0.6rem] tracking-[0.15em] text-text/75" style={{ "padding-left": "0.5rem" }}>
                     TRACIENT © 2026
                 </p>
             </div>

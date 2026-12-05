@@ -9,7 +9,7 @@ import { useNavigate } from '@solidjs/router';
 const NoOrganizationView: Component = () => (
     <div class="flex-1 flex flex-col items-center justify-center gap-3">
         <h2 class="text-2xl font-bold">No organization found</h2>
-        <p class="font-mono text-sm text-text/60">Please click the button below to create one.</p>
+        <p class="font-mono text-sm text-text/80">Please click the button below to create one.</p>
         <a href="/admin/organization/create" class="px-6 py-4 bg-accent text-text rounded hover:bg-accent/90 transition-colors">
             Create Organization
         </a>

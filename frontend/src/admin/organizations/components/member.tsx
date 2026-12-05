@@ -27,7 +27,7 @@ const CheckRow: Component<{
             type="button"
             role="checkbox"
             aria-checked={props.checked}
-            class="w-4 h-4 rounded-sm border border-text/20 flex items-center justify-center transition-colors shrink-0"
+            class="w-4 h-4 rounded-sm border border-text/35 flex items-center justify-center transition-colors shrink-0"
             classList={{
                 'bg-accent border-accent': props.checked,
                 'bg-transparent': !props.checked,
@@ -45,7 +45,7 @@ const CheckRow: Component<{
             class="font-mono text-xs tracking-widest uppercase cursor-pointer select-none"
             classList={{
                 'text-red-400': props.danger,
-                'text-text/40': !props.danger,
+                'text-text/80': !props.danger,
             }}
             onClick={props.onToggle}
         >
@@ -152,21 +152,21 @@ export const MemberModal: Component<{
             data-backdrop="true"
             onClick={handleBackdrop}
         >
-            <div class="flex flex-col gap-0 bg-surface border border-text/10 rounded-sm shadow-2xl w-full max-w-240">
+            <div class="flex flex-col gap-0 bg-surface border border-text/20 rounded-sm shadow-2xl w-full max-w-240">
 
-                <div class="flex items-center justify-between px-7 py-5 border-b border-text/8">
+                <div class="flex items-center justify-between px-7 py-5 border-b border-text/15">
                     <span class="font-mono font-bold text-sm tracking-widest text-text uppercase">
                         {formatLastFirst(props.member.name)}
                     </span>
                     <div class="flex items-center gap-4">
                         <A
                             href={`/admin/history/${props.member.id}`}
-                            class="font-mono text-xs tracking-widest text-accent hover:text-accent/80 transition-colors uppercase"
+                            class="font-mono font-semibold text-xs tracking-widest text-blue-300 hover:text-text transition-colors uppercase"
                         >
                             History
                         </A>
                         <button
-                            class="font-mono text-xs tracking-widest text-text/40 hover:text-text transition-colors uppercase"
+                            class="font-mono text-xs tracking-widest text-text/75 hover:text-text transition-colors uppercase"
                             onClick={props.onClose}
                         >
                             Close
@@ -176,7 +176,7 @@ export const MemberModal: Component<{
 
                 <div class="grid grid-cols-3 gap-0">
 
-                    <div class="flex flex-col items-center gap-4 px-7 py-7 border-r border-text/8">
+                    <div class="flex flex-col items-center gap-4 px-7 py-7 border-r border-text/15">
                         <div class="p-3 bg-white rounded-sm">
                             <img
                                 src={qrUrl()}
@@ -185,7 +185,7 @@ export const MemberModal: Component<{
                                 style={{ width: `${QR_SIDE_CM}cm`, height: `${QR_SIDE_CM}cm` }}
                             />
                         </div>
-                        <span class="font-mono text-xs text-text/30 tracking-wide break-all text-center">
+                        <span class="font-mono text-xs text-text/70 tracking-wide break-all text-center">
                             {props.member.endpoint}
                         </span>
                         <button
@@ -197,10 +197,10 @@ export const MemberModal: Component<{
                         </button>
                     </div>
 
-                    <div class="flex flex-col gap-3 px-7 py-7 border-r border-text/8">
+                    <div class="flex flex-col gap-3 px-7 py-7 border-r border-text/15">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs tracking-widest text-text/40 uppercase">Checked Out</span>
-                            <span class="font-mono text-xs text-text/25">
+                            <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Checked Out</span>
+                            <span class="font-mono text-xs text-text/75">
                                 {props.member.assets.length}
                             </span>
                         </div>
@@ -210,7 +210,7 @@ export const MemberModal: Component<{
                                 when={props.member.assets.length > 0}
                                 fallback={
                                     <div class="flex flex-1 items-center justify-center py-10">
-                                        <span class="font-mono text-xs text-text/20 tracking-widest uppercase">
+                                        <span class="font-mono text-xs text-text/65 tracking-widest uppercase">
                                             No assets
                                         </span>
                                     </div>
@@ -218,7 +218,7 @@ export const MemberModal: Component<{
                             >
                                 <For each={props.member.assets}>
                                     {(assetName) => (
-                                        <div class="flex items-center gap-3 px-3 py-2.5 border border-text/8 rounded-sm bg-bg/40">
+                                        <div class="flex items-center gap-3 px-3 py-2.5 border border-text/20 rounded-sm bg-bg/60">
                                             <div class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                                             <span class="font-mono text-xs text-text tracking-wide truncate">
                                                 {assetName}
@@ -286,7 +286,7 @@ export const MemberCard: Component<{ member: OrganizationMemberData; onClick: ()
 
     return (
         <div
-            class="flex items-center justify-between px-4 py-3 mx-1 bg-surface border border-text/8 rounded-sm hover:border-accent/40 hover:bg-accent/5 transition-all duration-150 group cursor-pointer"
+            class="flex items-center justify-between px-4 py-3 mx-1 bg-surface border border-text/20 rounded-sm hover:border-accent/60 hover:bg-accent/10 transition-all duration-150 group cursor-pointer"
             onClick={props.onClick}
         >
             <span class="font-mono text-sm tracking-wide text-text group-hover:text-text transition-colors">
@@ -296,23 +296,23 @@ export const MemberCard: Component<{ member: OrganizationMemberData; onClick: ()
                 {latestActivity()
                     ? (
                         <>
-                            <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+                            <span class="font-mono text-xs font-semibold text-text/75 tracking-widest uppercase">
                                 {latestActivity()!.label}
                             </span>
-                            <span class="font-mono text-xs text-text/40 tracking-wide">
+                            <span class="font-mono text-xs text-text/80 tracking-wide">
                                 {formatDate(latestActivity()!.date)}
                             </span>
                         </>
                     )
                     : (
-                        <span class="font-mono text-xs text-text/40 tracking-wide">Never</span>
+                        <span class="font-mono text-xs text-text/70 tracking-wide">Never</span>
                     )
                 }
                 <div
                     class="w-1.5 h-1.5 rounded-full"
                     classList={{
                         'bg-accent': isOnline(),
-                        'bg-text/20': !isOnline(),
+                        'bg-text/35': !isOnline(),
                     }}
                     title={isOnline() ? 'Online' : 'Offline'}
                 />
@@ -369,7 +369,7 @@ export const AddMemberForm: Component<{ orgId: string; onAdd: (data: AddMemberFo
     return (
         <div class="flex flex-col gap-3 mx-3 py-2">
             <div class="flex flex-col gap-1">
-                <label class="font-mono text-xs tracking-widest text-text/40 uppercase">Name</label>
+                <label class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Name</label>
                 <input
                     class={inputBase}
                     placeholder="Jane Doe"

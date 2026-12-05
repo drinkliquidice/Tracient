@@ -12,12 +12,12 @@ const NotifyCheck: Component<{
         type="button"
         role="checkbox"
         aria-checked={props.checked}
-        class="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-text/40 hover:text-text/70 disabled:opacity-45"
+        class="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-text/80 hover:text-text disabled:opacity-45"
         onClick={props.onToggle}
         disabled={props.disabled}
     >
         <span
-            class="w-3.5 h-3.5 rounded-sm border border-text/20 flex items-center justify-center shrink-0"
+            class="w-3.5 h-3.5 rounded-sm border border-text/35 flex items-center justify-center shrink-0"
             classList={{
                 'bg-accent border-accent': props.checked,
                 'bg-transparent': !props.checked,
@@ -66,10 +66,10 @@ export const ContactCarousel: Component<{
     return (
         <div class="flex flex-col gap-4 min-w-0">
             <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs tracking-widest text-text/40 uppercase">Contacts</span>
+                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">Contacts</span>
                 <button
                     type="button"
-                    class="font-mono text-xs tracking-widest text-accent hover:text-accent/80 uppercase disabled:opacity-45"
+                    class="font-mono font-semibold text-xs tracking-widest text-blue-300 hover:text-text uppercase disabled:opacity-45"
                     onClick={addContact}
                     disabled={props.disabled}
                 >
@@ -80,7 +80,7 @@ export const ContactCarousel: Component<{
             <div class="flex items-center gap-2">
                 <button
                     type="button"
-                    class="shrink-0 w-8 h-8 border border-text/15 rounded-sm text-text/50 hover:text-text hover:border-accent/40 disabled:opacity-30"
+                    class="shrink-0 w-8 h-8 border border-text/25 rounded-sm text-text/80 hover:text-text hover:border-accent/60 disabled:opacity-30"
                     onClick={() => setSlide(s => Math.max(0, s - 1))}
                     disabled={props.disabled || slide() === 0}
                     aria-label="Previous contact"
@@ -97,12 +97,12 @@ export const ContactCarousel: Component<{
                             {(contact, i) => (
                                 <div class="min-w-full shrink-0 flex flex-col gap-3 px-0.5">
                                     <div class="flex items-center justify-between">
-                                        <span class="font-mono text-xs text-text/30 tracking-widest uppercase">
+                                        <span class="font-mono text-xs font-semibold text-text/75 tracking-widest uppercase">
                                             Contact {i() + 1}
                                         </span>
                                         <button
                                             type="button"
-                                            class="font-mono text-xs tracking-widest text-red-400/70 hover:text-red-400 uppercase disabled:opacity-45"
+                                            class="font-mono text-xs tracking-widest text-red-400 hover:text-red-300 uppercase disabled:opacity-45"
                                             onClick={() => removeContact(i())}
                                             disabled={props.disabled}
                                         >
@@ -110,7 +110,7 @@ export const ContactCarousel: Component<{
                                         </button>
                                     </div>
                                     <div class="flex flex-col gap-1">
-                                        <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Name</label>
+                                        <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Name</label>
                                         <input
                                             class={inputBase}
                                             value={contact.name}
@@ -119,7 +119,7 @@ export const ContactCarousel: Component<{
                                         />
                                     </div>
                                     <div class="flex flex-col gap-1">
-                                        <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Email</label>
+                                        <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Email</label>
                                         <input
                                             class={inputBase}
                                             type="email"
@@ -129,7 +129,7 @@ export const ContactCarousel: Component<{
                                         />
                                     </div>
                                     <div class="flex flex-col gap-1">
-                                        <label class="font-mono text-xs tracking-widest text-text/30 uppercase">Number</label>
+                                        <label class="font-mono text-xs font-semibold tracking-widest text-text/80 uppercase">Number</label>
                                         <input
                                             class={inputBase}
                                             value={contact.contactNumber}
@@ -159,7 +159,7 @@ export const ContactCarousel: Component<{
 
                 <button
                     type="button"
-                    class="shrink-0 w-8 h-8 border border-text/15 rounded-sm text-text/50 hover:text-text hover:border-accent/40 disabled:opacity-30"
+                    class="shrink-0 w-8 h-8 border border-text/25 rounded-sm text-text/80 hover:text-text hover:border-accent/60 disabled:opacity-30"
                     onClick={() => setSlide(s => Math.min(count() - 1, s + 1))}
                     disabled={props.disabled || slide() >= count() - 1}
                     aria-label="Next contact"
@@ -176,7 +176,7 @@ export const ContactCarousel: Component<{
                             class="w-1.5 h-1.5 rounded-full transition-colors"
                             classList={{
                                 "bg-accent": slide() === i(),
-                                "bg-text/25": slide() !== i(),
+                                "bg-text/35": slide() !== i(),
                             }}
                             onClick={() => setSlide(i())}
                             aria-label={`Show contact ${i() + 1}`}

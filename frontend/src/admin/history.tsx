@@ -17,7 +17,7 @@ const StatusDot: Component<{ inCenter: boolean }> = (props) => (
         class="w-2.5 h-2.5 rounded-full shrink-0"
         classList={{
             'bg-accent': props.inCenter,
-            'bg-text/20': !props.inCenter,
+            'bg-text/35': !props.inCenter,
         }}
         title={props.inCenter ? 'Currently in center' : 'Not in center'}
         aria-label={props.inCenter ? 'Currently in center' : 'Not in center'}
@@ -25,8 +25,8 @@ const StatusDot: Component<{ inCenter: boolean }> = (props) => (
 );
 
 const EmptyRows: Component<{ label: string }> = (props) => (
-    <div class="flex items-center justify-center py-10 border border-dashed border-text/10 rounded-sm">
-        <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+    <div class="flex items-center justify-center py-10 border border-dashed border-text/25 bg-surface/40 rounded-sm">
+        <span class="font-mono text-xs text-text/70 tracking-widest uppercase">
             {props.label}
         </span>
     </div>
@@ -78,7 +78,7 @@ const HistoryPage: Component = () => {
                 <div class="flex items-center justify-between gap-4">
                     <A
                         href="/admin/dashboard"
-                        class="font-mono text-xs tracking-widest uppercase text-text/40 hover:text-text transition-colors"
+                        class="font-mono text-xs font-semibold tracking-widest uppercase text-text/75 hover:text-text transition-colors"
                     >
                         ← Dashboard
                     </A>
@@ -91,13 +91,13 @@ const HistoryPage: Component = () => {
                 </Show>
 
                 <Show when={!loading() && error()}>
-                    <p class="font-mono text-sm text-red-400/80 tracking-wide">{error()}</p>
+                    <p class="font-mono text-sm text-red-400 tracking-wide">{error()}</p>
                 </Show>
 
                 <Show when={!loading() && history()}>
                     {(data) => (
                         <>
-                            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-text/8 pb-6">
+                            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-text/20 pb-6">
                                 <div class="flex flex-col gap-2">
                                     <div class="flex items-center gap-3">
                                         <h1 class="font-mono font-bold text-xl tracking-[0.15em] text-text uppercase">
@@ -105,16 +105,16 @@ const HistoryPage: Component = () => {
                                         </h1>
                                         <StatusDot inCenter={data().currentlyInCenter} />
                                     </div>
-                                    <span class="font-mono text-xs tracking-widest uppercase text-text/35">
+                                    <span class="font-mono text-xs font-semibold tracking-widest uppercase text-text/75">
                                         {data().currentlyInCenter ? 'In center' : 'Out of center'}
                                     </span>
                                 </div>
 
                                 <div class="flex flex-col gap-1 sm:items-end">
-                                    <span class="font-mono text-xs tracking-widest uppercase text-text/35">
+                                    <span class="font-mono text-xs tracking-widest uppercase text-text/80">
                                         Last in · {formatStamp(data().lastSignIn)}
                                     </span>
-                                    <span class="font-mono text-xs tracking-widest uppercase text-text/35">
+                                    <span class="font-mono text-xs tracking-widest uppercase text-text/80">
                                         Last out · {formatStamp(data().lastSignOut)}
                                     </span>
                                 </div>
@@ -122,10 +122,10 @@ const HistoryPage: Component = () => {
 
                             <section class="flex flex-col gap-3">
                                 <div class="flex items-center justify-between">
-                                    <h2 class="font-mono text-xs tracking-widest uppercase text-text/40">
+                                    <h2 class="font-mono text-xs font-semibold tracking-widest uppercase text-text/85">
                                         Recent Sign-Ins
                                     </h2>
-                                    <span class="font-mono text-xs text-text/25">
+                                    <span class="font-mono text-xs text-text/75">
                                         Last {Math.min(5, data().attendance.length)}
                                     </span>
                                 </div>
@@ -137,9 +137,9 @@ const HistoryPage: Component = () => {
                                     <div class="flex flex-col gap-1.5">
                                         <For each={data().attendance}>
                                             {(visit) => (
-                                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 bg-surface border border-text/8 rounded-sm">
+                                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-4 py-3 bg-surface border border-text/20 rounded-sm">
                                                     <div class="flex items-center gap-3">
-                                                        <span class="font-mono text-xs tracking-widest uppercase text-accent">
+                                                        <span class="font-mono text-xs font-semibold tracking-widest uppercase text-blue-300">
                                                             In
                                                         </span>
                                                         <span class="font-mono text-sm text-text tracking-wide">
@@ -147,10 +147,10 @@ const HistoryPage: Component = () => {
                                                         </span>
                                                     </div>
                                                     <div class="flex items-center gap-3">
-                                                        <span class="font-mono text-xs tracking-widest uppercase text-text/40">
+                                                        <span class="font-mono text-xs font-semibold tracking-widest uppercase text-text/75">
                                                             Out
                                                         </span>
-                                                        <span class="font-mono text-sm text-text/70 tracking-wide">
+                                                        <span class="font-mono text-sm text-text/85 tracking-wide">
                                                             {formatStamp(visit.signOutTime)}
                                                         </span>
                                                     </div>
@@ -163,10 +163,10 @@ const HistoryPage: Component = () => {
 
                             <section class="flex flex-col gap-3">
                                 <div class="flex items-center justify-between">
-                                    <h2 class="font-mono text-xs tracking-widest uppercase text-text/40">
+                                    <h2 class="font-mono text-xs font-semibold tracking-widest uppercase text-text/85">
                                         Recent Checkouts
                                     </h2>
-                                    <span class="font-mono text-xs text-text/25">
+                                    <span class="font-mono text-xs text-text/75">
                                         Last {Math.min(5, data().borrowedAssets.length)}
                                     </span>
                                 </div>
@@ -178,26 +178,26 @@ const HistoryPage: Component = () => {
                                     <div class="flex flex-col gap-1.5">
                                         <For each={data().borrowedAssets}>
                                             {(borrow) => (
-                                                <div class="flex flex-col gap-2 px-4 py-3 bg-surface border border-text/8 rounded-sm">
+                                                <div class="flex flex-col gap-2 px-4 py-3 bg-surface border border-text/20 rounded-sm">
                                                     <div class="flex items-center justify-between gap-3">
                                                         <span class="font-mono text-sm text-text tracking-wide truncate">
                                                             {borrow.assetName}
                                                         </span>
                                                         <span
-                                                            class="font-mono text-xs tracking-widest uppercase shrink-0"
+                                                            class="font-mono text-xs font-semibold tracking-widest uppercase shrink-0"
                                                             classList={{
-                                                                'text-accent': !borrow.checkInTime,
-                                                                'text-text/35': !!borrow.checkInTime,
+                                                                'text-blue-300': !borrow.checkInTime,
+                                                                'text-text/75': !!borrow.checkInTime,
                                                             }}
                                                         >
                                                             {borrow.checkInTime ? 'Returned' : 'Out'}
                                                         </span>
                                                     </div>
                                                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                                                        <span class="font-mono text-xs text-text/40 tracking-wide">
+                                                        <span class="font-mono text-xs text-text/80 tracking-wide">
                                                             Out · {formatStamp(borrow.checkOutTime)}
                                                         </span>
-                                                        <span class="font-mono text-xs text-text/40 tracking-wide">
+                                                        <span class="font-mono text-xs text-text/80 tracking-wide">
                                                             In · {formatStamp(borrow.checkInTime)}
                                                         </span>
                                                     </div>

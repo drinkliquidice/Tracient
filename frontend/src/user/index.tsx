@@ -22,7 +22,7 @@ const SuccessView: Component<{ action: string; member: string; timestamp: string
             <span class="font-mono text-xl tracking-[0.15em] text-text">
                 {formatLastFirst(props.member)}
             </span>
-            <span class="font-mono text-sm tracking-[0.2em] text-text/50 uppercase">
+            <span class="font-mono text-sm tracking-[0.2em] text-text/80 uppercase">
                 Signed {props.action} · {formatEasternTime(props.timestamp)}
             </span>
         </div>
@@ -39,7 +39,7 @@ const ErrorView: Component<{ message?: string }> = (props) => (
         <span class="font-mono font-bold text-4xl tracking-widest text-red-500 uppercase">
             ERROR
         </span>
-        <span class="font-mono text-sm text-text/50 tracking-[0.15em]">
+        <span class="font-mono text-sm text-text/80 tracking-[0.15em]">
             {props.message ?? 'Member not found'}
         </span>
     </div>
