@@ -30,6 +30,7 @@ type Mode = "check_out" | "check_in";
 type Step =
     | "select_mode"
     | "select_book"
+    | "select_copy"
     | "select_student"
     | "list_checked_out"
     | "success"
@@ -66,8 +67,8 @@ const FilterTabs: Component<{
             type="button"
             class="px-2.5 py-1.5 font-mono text-xs tracking-widest uppercase border rounded-sm transition-colors"
             classList={{
-                "bg-accent border-accent text-text": props.value === null,
-                "border-text/10 text-text/40 hover:text-text/70": props.value !== null,
+                "bg-accent border-accent text-text font-bold": props.value === null,
+                "bg-surface border-text/25 text-text/80 hover:text-text hover:border-accent/60": props.value !== null,
             }}
             onClick={() => props.onChange(null)}
         >
@@ -81,10 +82,10 @@ const FilterTabs: Component<{
                         type="button"
                         class="min-w-8 h-8 px-1.5 font-mono text-xs tracking-widest uppercase border rounded-sm transition-colors"
                         classList={{
-                            "bg-accent border-accent text-text": props.value === option,
-                            "border-text/10 text-text/70 hover:border-accent/40":
+                            "bg-accent border-accent text-text font-bold": props.value === option,
+                            "bg-surface border-text/25 text-text/85 hover:text-text hover:border-accent/60":
                                 props.value !== option && enabled(),
-                            "border-text/5 text-text/15 cursor-not-allowed": !enabled(),
+                            "bg-surface/40 border-text/12 text-text/35 cursor-not-allowed": !enabled(),
                         }}
                         disabled={!enabled()}
                         onClick={() =>
@@ -277,10 +278,42 @@ export const CirculationPage: Component = () => {
         );
     };
 
+    const hasMultipleCopies = (group: OrganizationAssetData | null | undefined) =>
+        (group?.copies?.length ?? 0) > 1;
+
+    const selectedCopyLabel = createMemo(() => {
+        const group = selectedGroup();
+        if (!group) return "";
+        const copies = group.copies ?? [];
+        const idx = copies.findIndex(c => c.id === selectedCopyId());
+        if (idx >= 0) {
+            return formatAssetQrLabel(group.assetCode, {
+                copyIndex: idx,
+                copyCount: copies.length,
+            });
+        }
+        return group.assetCode;
+    });
+
     const selectBook = (group: OrganizationAssetData) => {
+        const copies = group.copies ?? [];
+        if (copies.length > 1) {
+            setSelectedGroup(group);
+            setSelectedCopyId("");
+            clearFilters();
+            setStep("select_copy");
+            return;
+        }
         const copy = availableCopy(group);
         if (!copy) return;
         setSelectedGroup(group);
+        setSelectedCopyId(copy.id);
+        clearFilters();
+        setStep("select_student");
+    };
+
+    const selectCopy = (copy: OrganizationAssetCopyData) => {
+        if (copy.checkedOut) return;
         setSelectedCopyId(copy.id);
         clearFilters();
         setStep("select_student");
@@ -332,11 +365,11 @@ export const CirculationPage: Component = () => {
     };
 
     const modeLabel = () => (mode() === "check_out" ? "Check Out" : "Check In");
-    const modeColor = () => (mode() === "check_out" ? "text-accent" : "text-blue-400");
+    const modeColor = () => (mode() === "check_out" ? "text-blue-300" : "text-sky-300");
     const modeBorder = () =>
         mode() === "check_out"
-            ? "border-accent/20 bg-accent/10"
-            : "border-blue-400/20 bg-blue-400/10";
+            ? "border-accent/50 bg-surface"
+            : "border-sky-400/50 bg-surface";
 
     return (
         <div class="flex flex-col min-h-screen font-sans bg-bg text-text">
@@ -345,8 +378,8 @@ export const CirculationPage: Component = () => {
             <div class="flex flex-1 justify-center">
                 <div class="flex flex-col items-center gap-6 w-full max-w-4xl px-4 py-10">
                     <Show when={loading() && step() === "select_mode"}>
-                        <span class="font-mono text-xs text-text/40 tracking-widest uppercase flex items-center gap-2">
-                            <span class="w-3 h-3 border-2 border-text/20 border-t-text rounded-full animate-spin inline-block" />
+                        <span class="font-mono text-xs text-text/80 tracking-widest uppercase flex items-center gap-2">
+                            <span class="w-3 h-3 border-2 border-text/30 border-t-text rounded-full animate-spin inline-block" />
                             Loading...
                         </span>
                     </Show>
@@ -354,29 +387,29 @@ export const CirculationPage: Component = () => {
                     <Switch>
                         <Match when={step() === "select_mode"}>
                             <div class="flex flex-col items-center gap-6 w-full max-w-lg">
-                                <span class="font-mono text-xs tracking-widest text-text/40 uppercase">
+                                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
                                     Select Action
                                 </span>
                                 <div class="grid grid-cols-2 gap-4 w-full">
                                     <button
-                                        class="flex flex-col items-center gap-3 py-10 border border-text/10 rounded-sm hover:border-accent/40 hover:bg-accent/5 transition-all duration-150"
+                                        class="flex flex-col items-center gap-3 py-10 bg-surface border border-text/25 rounded-sm hover:border-accent hover:bg-accent/15 transition-all duration-150 shadow-md"
                                         onClick={() => selectMode("check_out")}
                                         disabled={loading()}
                                     >
-                                        <svg class="w-8 h-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M17 8l4 4-4 4M3 12h18" />
                                         </svg>
-                                        <span class="font-mono text-sm tracking-widest text-text uppercase">Check Out</span>
+                                        <span class="font-mono font-bold text-sm tracking-widest text-text uppercase">Check Out</span>
                                     </button>
                                     <button
-                                        class="flex flex-col items-center gap-3 py-10 border border-text/10 rounded-sm hover:border-blue-400/40 hover:bg-blue-400/5 transition-all duration-150"
+                                        class="flex flex-col items-center gap-3 py-10 bg-surface border border-text/25 rounded-sm hover:border-sky-400 hover:bg-sky-400/15 transition-all duration-150 shadow-md"
                                         onClick={() => selectMode("check_in")}
                                         disabled={loading()}
                                     >
-                                        <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <svg class="w-8 h-8 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M7 16l-4-4 4-4M21 12H3" />
                                         </svg>
-                                        <span class="font-mono text-sm tracking-widest text-text uppercase">Check In</span>
+                                        <span class="font-mono font-bold text-sm tracking-widest text-text uppercase">Check In</span>
                                     </button>
                                 </div>
                             </div>
@@ -385,15 +418,15 @@ export const CirculationPage: Component = () => {
                         <Match when={step() === "select_book"}>
                             <div class="flex flex-col gap-4 w-full min-h-0 flex-1">
                                 <div class={`self-start px-3 py-1 border rounded-sm ${modeBorder()}`}>
-                                    <span class={`font-mono text-xs tracking-widest uppercase ${modeColor()}`}>
+                                    <span class={`font-mono font-semibold text-xs tracking-widest uppercase ${modeColor()}`}>
                                         {modeLabel()}
                                     </span>
                                 </div>
-                                <span class="font-mono text-xs tracking-widest text-text/40 uppercase">
+                                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
                                     Select Book
                                 </span>
                                 <input
-                                    class="w-full bg-surface border border-text/10 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
+                                    class="w-full bg-surface border border-text/25 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
                                     placeholder="Search by name or code"
                                     value={query()}
                                     onInput={e => setQuery(e.currentTarget.value)}
@@ -408,7 +441,7 @@ export const CirculationPage: Component = () => {
                                     <Show
                                         when={availableBooks().length > 0}
                                         fallback={
-                                            <span class="font-mono text-xs text-text/30 tracking-widest uppercase py-8 text-center">
+                                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase py-8 text-center">
                                                 No books available
                                             </span>
                                         }
@@ -417,18 +450,18 @@ export const CirculationPage: Component = () => {
                                             {(book) => (
                                                 <button
                                                     type="button"
-                                                    class="flex items-center justify-between gap-3 px-4 py-3 border border-text/8 rounded-sm bg-surface hover:border-accent/40 hover:bg-accent/5 transition-all text-left"
+                                                    class="flex items-center justify-between gap-3 px-4 py-3 border border-text/20 rounded-sm bg-surface hover:border-accent/60 hover:bg-accent/10 transition-all text-left"
                                                     onClick={() => selectBook(book)}
                                                 >
                                                     <div class="flex flex-col gap-0.5 min-w-0">
                                                         <span class="font-mono text-sm text-text tracking-wide truncate">
                                                             {book.name}
                                                         </span>
-                                                        <span class="font-mono text-xs text-text/35 tracking-wide">
+                                                        <span class="font-mono text-xs text-text/75 tracking-wide">
                                                             {book.assetCode}
                                                         </span>
                                                     </div>
-                                                    <span class="font-mono text-xs text-text/40 tracking-wide shrink-0">
+                                                    <span class="font-mono text-xs font-semibold text-text/85 tracking-wide shrink-0">
                                                         {book.currentQuantity}/{book.totalQuantity}
                                                     </span>
                                                 </button>
@@ -437,8 +470,96 @@ export const CirculationPage: Component = () => {
                                     </Show>
                                 </div>
                                 <button
-                                    class="font-mono text-xs tracking-widest text-text/30 hover:text-text/60 uppercase transition-colors self-start"
+                                    class="font-mono text-xs font-semibold tracking-widest text-text/75 hover:text-text uppercase transition-colors self-start"
                                     onClick={reset}
+                                >
+                                    ← Back
+                                </button>
+                            </div>
+                        </Match>
+
+                        <Match when={step() === "select_copy"}>
+                            <div class="flex flex-col gap-4 w-full min-h-0 flex-1">
+                                <div class={`self-start px-3 py-1 border rounded-sm ${modeBorder()}`}>
+                                    <span class={`font-mono font-semibold text-xs tracking-widest uppercase ${modeColor()}`}>
+                                        {modeLabel()}
+                                    </span>
+                                </div>
+                                <Show when={selectedGroup()}>
+                                    {(group) => {
+                                        const copies = () => group().copies ?? [];
+                                        return (
+                                            <>
+                                                <div class="flex items-center justify-between gap-3 px-3 py-2.5 border border-text/20 rounded-sm bg-surface">
+                                                    <div class="flex flex-col gap-0.5 min-w-0">
+                                                        <span class="font-mono text-[10px] font-semibold text-text/75 tracking-widest uppercase">
+                                                            Book
+                                                        </span>
+                                                        <span class="font-mono text-sm text-text tracking-wide truncate">
+                                                            {group().name}
+                                                        </span>
+                                                    </div>
+                                                    <span class="font-mono text-xs font-semibold text-text/80 tracking-wide shrink-0">
+                                                        {group().currentQuantity}/{group().totalQuantity} available
+                                                    </span>
+                                                </div>
+                                                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
+                                                    Select Copy
+                                                </span>
+                                                <div class="flex flex-col gap-2 max-h-[55vh] overflow-y-auto">
+                                                    <For each={copies()}>
+                                                        {(copy, index) => {
+                                                            const label = () =>
+                                                                formatAssetQrLabel(group().assetCode, {
+                                                                    copyIndex: index(),
+                                                                    copyCount: copies().length,
+                                                                });
+                                                            return (
+                                                                <button
+                                                                    type="button"
+                                                                    class="flex items-center justify-between gap-3 px-4 py-3 border rounded-sm bg-surface transition-all text-left"
+                                                                    classList={{
+                                                                        "border-text/20 hover:border-accent/60 hover:bg-accent/10": !copy.checkedOut,
+                                                                        "border-text/12 opacity-50 cursor-not-allowed": copy.checkedOut,
+                                                                    }}
+                                                                    disabled={copy.checkedOut}
+                                                                    onClick={() => selectCopy(copy)}
+                                                                >
+                                                                    <div class="flex flex-col gap-0.5 min-w-0">
+                                                                        <span class="font-mono text-sm font-semibold text-text tracking-wide">
+                                                                            Copy #{index() + 1} · {label()}
+                                                                        </span>
+                                                                        <Show when={copy.checkedOut && copy.borrowedByMemberName}>
+                                                                            <span class="font-mono text-xs text-text/75 tracking-wide truncate">
+                                                                                Checked out to {formatLastFirst(copy.borrowedByMemberName!)}
+                                                                            </span>
+                                                                        </Show>
+                                                                    </div>
+                                                                    <span
+                                                                        class="font-mono text-xs font-semibold tracking-widest uppercase shrink-0"
+                                                                        classList={{
+                                                                            "text-blue-300": !copy.checkedOut,
+                                                                            "text-text/70": copy.checkedOut,
+                                                                        }}
+                                                                    >
+                                                                        {copy.checkedOut ? "Checked Out" : "Available"}
+                                                                    </span>
+                                                                </button>
+                                                            );
+                                                        }}
+                                                    </For>
+                                                </div>
+                                            </>
+                                        );
+                                    }}
+                                </Show>
+                                <button
+                                    class="font-mono text-xs font-semibold tracking-widest text-text/75 hover:text-text uppercase transition-colors self-start"
+                                    onClick={() => {
+                                        setSelectedCopyId("");
+                                        clearFilters();
+                                        setStep("select_book");
+                                    }}
                                 >
                                     ← Back
                                 </button>
@@ -448,32 +569,32 @@ export const CirculationPage: Component = () => {
                         <Match when={step() === "select_student"}>
                             <div class="flex flex-col gap-4 w-full min-h-0 flex-1">
                                 <div class={`self-start px-3 py-1 border rounded-sm ${modeBorder()}`}>
-                                    <span class={`font-mono text-xs tracking-widest uppercase ${modeColor()}`}>
+                                    <span class={`font-mono font-semibold text-xs tracking-widest uppercase ${modeColor()}`}>
                                         {modeLabel()}
                                     </span>
                                 </div>
                                 <Show when={selectedGroup()}>
                                     {(group) => (
-                                        <div class="flex items-center justify-between gap-3 px-3 py-2.5 border border-text/8 rounded-sm bg-surface">
+                                        <div class="flex items-center justify-between gap-3 px-3 py-2.5 border border-text/20 rounded-sm bg-surface">
                                             <div class="flex flex-col gap-0.5 min-w-0">
-                                                <span class="font-mono text-[10px] text-text/30 tracking-widest uppercase">
+                                                <span class="font-mono text-[10px] font-semibold text-text/75 tracking-widest uppercase">
                                                     Book
                                                 </span>
                                                 <span class="font-mono text-sm text-text tracking-wide truncate">
                                                     {group().name}
                                                 </span>
                                             </div>
-                                            <span class="font-mono text-xs text-text/40 tracking-wide shrink-0">
-                                                {group().assetCode}
+                                            <span class="font-mono text-xs font-semibold text-text/80 tracking-wide shrink-0">
+                                                {selectedCopyLabel()}
                                             </span>
                                         </div>
                                     )}
                                 </Show>
-                                <span class="font-mono text-xs tracking-widest text-text/40 uppercase">
+                                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
                                     Select Student
                                 </span>
                                 <input
-                                    class="w-full bg-surface border border-text/10 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
+                                    class="w-full bg-surface border border-text/25 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
                                     placeholder="Search by name"
                                     value={query()}
                                     onInput={e => setQuery(e.currentTarget.value)}
@@ -485,8 +606,8 @@ export const CirculationPage: Component = () => {
                                     onChange={setLetterFilter}
                                 />
                                 <Show when={submitting()}>
-                                    <span class="font-mono text-xs text-text/40 tracking-widest uppercase flex items-center gap-2">
-                                        <span class="w-3 h-3 border-2 border-text/20 border-t-text rounded-full animate-spin inline-block" />
+                                    <span class="font-mono text-xs text-text/80 tracking-widest uppercase flex items-center gap-2">
+                                        <span class="w-3 h-3 border-2 border-text/30 border-t-text rounded-full animate-spin inline-block" />
                                         Checking out...
                                     </span>
                                 </Show>
@@ -494,7 +615,7 @@ export const CirculationPage: Component = () => {
                                     <Show
                                         when={sortedMembers().length > 0}
                                         fallback={
-                                            <span class="font-mono text-xs text-text/30 tracking-widest uppercase py-8 text-center">
+                                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase py-8 text-center">
                                                 No students found
                                             </span>
                                         }
@@ -503,7 +624,7 @@ export const CirculationPage: Component = () => {
                                             {(member) => (
                                                 <button
                                                     type="button"
-                                                    class="flex items-center px-4 py-3 border border-text/8 rounded-sm bg-surface hover:border-accent/40 hover:bg-accent/5 transition-all text-left disabled:opacity-45"
+                                                    class="flex items-center px-4 py-3 border border-text/20 rounded-sm bg-surface hover:border-accent/60 hover:bg-accent/10 transition-all text-left disabled:opacity-45"
                                                     onClick={() => void selectStudent(member)}
                                                     disabled={submitting()}
                                                 >
@@ -516,10 +637,10 @@ export const CirculationPage: Component = () => {
                                     </Show>
                                 </div>
                                 <button
-                                    class="font-mono text-xs tracking-widest text-text/30 hover:text-text/60 uppercase transition-colors self-start"
+                                    class="font-mono text-xs font-semibold tracking-widest text-text/75 hover:text-text uppercase transition-colors self-start"
                                     onClick={() => {
                                         clearFilters();
-                                        setStep("select_book");
+                                        setStep(hasMultipleCopies(selectedGroup()) ? "select_copy" : "select_book");
                                     }}
                                     disabled={submitting()}
                                 >
@@ -531,15 +652,15 @@ export const CirculationPage: Component = () => {
                         <Match when={step() === "list_checked_out"}>
                             <div class="flex flex-col gap-4 w-full min-h-0 flex-1">
                                 <div class={`self-start px-3 py-1 border rounded-sm ${modeBorder()}`}>
-                                    <span class={`font-mono text-xs tracking-widest uppercase ${modeColor()}`}>
+                                    <span class={`font-mono font-semibold text-xs tracking-widest uppercase ${modeColor()}`}>
                                         {modeLabel()}
                                     </span>
                                 </div>
-                                <span class="font-mono text-xs tracking-widest text-text/40 uppercase">
+                                <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
                                     Checked Out Books
                                 </span>
                                 <input
-                                    class="w-full bg-surface border border-text/10 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
+                                    class="w-full bg-surface border border-text/25 rounded-sm px-4 py-3 font-mono text-sm text-text outline-none focus:border-accent"
                                     placeholder="Search by book or student"
                                     value={query()}
                                     onInput={e => setQuery(e.currentTarget.value)}
@@ -554,7 +675,7 @@ export const CirculationPage: Component = () => {
                                     <Show
                                         when={checkedOutItems().length > 0}
                                         fallback={
-                                            <span class="font-mono text-xs text-text/30 tracking-widest uppercase py-8 text-center">
+                                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase py-8 text-center">
                                                 No books checked out
                                             </span>
                                         }
@@ -568,12 +689,12 @@ export const CirculationPage: Component = () => {
                                                         copyCount: item.copyCount,
                                                     });
                                                 return (
-                                                    <div class="flex items-center gap-3 px-4 py-3 border border-text/8 rounded-sm bg-surface">
+                                                    <div class="flex items-center gap-3 px-4 py-3 border border-text/20 rounded-sm bg-surface">
                                                         <div class="flex flex-col gap-0.5 min-w-0 flex-1">
                                                             <span class="font-mono text-sm text-text tracking-wide truncate">
                                                                 {item.group.name}
                                                             </span>
-                                                            <span class="font-mono text-xs text-text/35 tracking-wide">
+                                                            <span class="font-mono text-xs text-text/75 tracking-wide">
                                                                 {label()}
                                                                 <Show when={item.copy.borrowedByMemberName}>
                                                                     {" · "}
@@ -583,12 +704,12 @@ export const CirculationPage: Component = () => {
                                                         </div>
                                                         <button
                                                             type="button"
-                                                            class="shrink-0 px-3 py-2 border border-blue-400/30 text-blue-400 rounded-sm font-mono text-xs tracking-widest uppercase hover:bg-blue-400/10 transition-colors disabled:opacity-40"
+                                                            class="shrink-0 px-3 py-2 border border-sky-400/60 text-sky-300 rounded-sm font-mono font-semibold text-xs tracking-widest uppercase hover:bg-sky-400/15 transition-colors disabled:opacity-40"
                                                             onClick={() => void checkInCopy(item)}
                                                             disabled={!!busyCopyId()}
                                                         >
                                                             {busy()
-                                                                ? <span class="w-3 h-3 border-2 border-blue-400/20 border-t-blue-400 rounded-full animate-spin inline-block" />
+                                                                ? <span class="w-3 h-3 border-2 border-sky-300/30 border-t-sky-300 rounded-full animate-spin inline-block" />
                                                                 : "Check In"
                                                             }
                                                         </button>
@@ -599,7 +720,7 @@ export const CirculationPage: Component = () => {
                                     </Show>
                                 </div>
                                 <button
-                                    class="font-mono text-xs tracking-widest text-text/30 hover:text-text/60 uppercase transition-colors self-start"
+                                    class="font-mono text-xs font-semibold tracking-widest text-text/75 hover:text-text uppercase transition-colors self-start"
                                     onClick={reset}
                                 >
                                     ← Back
@@ -609,27 +730,27 @@ export const CirculationPage: Component = () => {
 
                         <Match when={step() === "success"}>
                             <div class={`flex flex-col items-center gap-5 p-8 border rounded-sm w-full max-w-lg ${modeBorder()}`}>
-                                <span class={`font-mono text-xs tracking-widest uppercase ${modeColor()}`}>
+                                <span class={`font-mono font-semibold text-xs tracking-widest uppercase ${modeColor()}`}>
                                     {modeLabel()} Complete
                                 </span>
                                 <div class="w-full flex flex-col gap-3 font-mono text-xs">
-                                    <div class="flex justify-between items-center border-b border-text/8 pb-3">
-                                        <span class="text-text/40 uppercase tracking-widest">Member</span>
-                                        <span class="text-text">{circResult()?.memberName}</span>
+                                    <div class="flex justify-between items-center border-b border-text/20 pb-3">
+                                        <span class="text-text/80 uppercase tracking-widest">Member</span>
+                                        <span class="text-text font-semibold">{circResult()?.memberName}</span>
                                     </div>
-                                    <div class="flex justify-between items-center border-b border-text/8 pb-3">
-                                        <span class="text-text/40 uppercase tracking-widest">Asset</span>
-                                        <span class="text-text">{circResult()?.assetName}</span>
+                                    <div class="flex justify-between items-center border-b border-text/20 pb-3">
+                                        <span class="text-text/80 uppercase tracking-widest">Asset</span>
+                                        <span class="text-text font-semibold">{circResult()?.assetName}</span>
                                     </div>
-                                    <div class="flex justify-between items-center border-b border-text/8 pb-3">
-                                        <span class="text-text/40 uppercase tracking-widest">Current</span>
-                                        <span class="text-text">
+                                    <div class="flex justify-between items-center border-b border-text/20 pb-3">
+                                        <span class="text-text/80 uppercase tracking-widest">Current</span>
+                                        <span class="text-text font-semibold">
                                             {circResult()?.remainingQuantity} / {circResult()?.totalQuantity}
                                         </span>
                                     </div>
                                     <div class="flex justify-between items-center">
-                                        <span class="text-text/40 uppercase tracking-widest">Time</span>
-                                        <span class="text-text">{formatEasternTime(new Date())}</span>
+                                        <span class="text-text/80 uppercase tracking-widest">Time</span>
+                                        <span class="text-text font-semibold">{formatEasternTime(new Date())}</span>
                                     </div>
                                 </div>
                                 <button
@@ -642,9 +763,9 @@ export const CirculationPage: Component = () => {
                         </Match>
 
                         <Match when={step() === "error"}>
-                            <div class="flex flex-col items-center gap-4 p-8 bg-red-400/10 border border-red-400/20 rounded-sm w-full max-w-lg">
-                                <span class="font-mono text-xs tracking-widest text-red-400 uppercase">Failed</span>
-                                <p class="font-mono text-xs text-text/60 text-center">{errorMsg()}</p>
+                            <div class="flex flex-col items-center gap-4 p-8 bg-surface border border-red-400/50 rounded-sm w-full max-w-lg">
+                                <span class="font-mono font-semibold text-xs tracking-widest text-red-400 uppercase">Failed</span>
+                                <p class="font-mono text-xs text-text/85 text-center">{errorMsg()}</p>
                                 <button
                                     class="w-full py-2.5 bg-accent text-text font-mono text-xs tracking-widest uppercase rounded-sm hover:bg-accent/85 active:scale-[0.98] transition-all duration-150"
                                     onClick={reset}

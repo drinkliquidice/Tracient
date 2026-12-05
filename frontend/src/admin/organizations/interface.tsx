@@ -25,23 +25,23 @@ const ViewToggle: Component<{
     view: 'members' | 'assets';
     onChange: (v: 'members' | 'assets') => void;
 }> = (props) => (
-    <div class="flex items-center border border-text/10 rounded-sm overflow-hidden shrink-0">
+    <div class="flex items-center border border-text/25 bg-surface rounded-sm overflow-hidden shrink-0">
         <button
             class="px-3 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors duration-150"
             classList={{
-                'bg-accent text-text': props.view === 'members',
-                'bg-transparent text-text/35 hover:text-text/60': props.view !== 'members',
+                'bg-accent text-text font-semibold': props.view === 'members',
+                'bg-transparent text-text/75 hover:text-text': props.view !== 'members',
             }}
             onClick={() => props.onChange('members')}
         >
             Members
         </button>
-        <div class="w-px h-4 bg-text/10" />
+        <div class="w-px h-4 bg-text/25" />
         <button
             class="px-3 py-1.5 font-mono text-xs tracking-widest uppercase transition-colors duration-150"
             classList={{
-                'bg-accent text-text': props.view === 'assets',
-                'bg-transparent text-text/35 hover:text-text/60': props.view !== 'assets',
+                'bg-accent text-text font-semibold': props.view === 'assets',
+                'bg-transparent text-text/75 hover:text-text': props.view !== 'assets',
             }}
             onClick={() => props.onChange('assets')}
         >
@@ -82,18 +82,18 @@ const Pagination: Component<{
             <div class="flex items-center justify-between mt-3 mx-1">
                 <button
                     type="button"
-                    class="px-3 py-1.5 border border-text/10 rounded-sm font-mono text-xs tracking-widest uppercase text-text/50 hover:text-text disabled:opacity-30"
+                    class="px-3 py-1.5 bg-surface border border-text/25 rounded-sm font-mono text-xs tracking-widest uppercase text-text/85 hover:text-text hover:border-accent/60 disabled:opacity-35"
                     disabled={props.page <= 1}
                     onClick={() => props.onChange(props.page - 1)}
                 >
                     Prev
                 </button>
-                <span class="font-mono text-xs text-text/30">
+                <span class="font-mono text-xs text-text/75">
                     Page {props.page} / {totalPages()}
                 </span>
                 <button
                     type="button"
-                    class="px-3 py-1.5 border border-text/10 rounded-sm font-mono text-xs tracking-widest uppercase text-text/50 hover:text-text disabled:opacity-30"
+                    class="px-3 py-1.5 bg-surface border border-text/25 rounded-sm font-mono text-xs tracking-widest uppercase text-text/85 hover:text-text hover:border-accent/60 disabled:opacity-35"
                     disabled={props.page >= totalPages()}
                     onClick={() => props.onChange(props.page + 1)}
                 >
@@ -418,7 +418,7 @@ export const DashboardBody: Component<{
                 />
             </Show>
 
-            <div class="flex flex-col py-10 px-4 border-r border-text/8 min-h-0">
+            <div class="flex flex-col py-10 px-4 border-r border-text/15 min-h-0">
 
                 <div class="flex items-center justify-between mb-8 py-2 mx-2">
                     <h1 class="font-mono font-bold text-3xl tracking-[0.12em] text-text uppercase">
@@ -428,11 +428,11 @@ export const DashboardBody: Component<{
                 </div>
 
                 <div class="flex items-center gap-3 mb-3">
-                    <span class="font-mono text-xs tracking-widest text-text/40 uppercase">
+                    <span class="font-mono text-xs font-semibold tracking-widest text-text/85 uppercase">
                         {view() === 'members' ? 'Members' : 'Assets'}
                     </span>
-                    <div class="flex-1 h-px bg-text/8" />
-                    <span class="font-mono text-xs text-text/30">
+                    <div class="flex-1 h-px bg-text/20" />
+                    <span class="font-mono text-xs font-semibold text-text/75">
                         {view() === 'members'
                             ? `${filteredMembers().length}${allMembers().length ? ` / ${allMembers().length}` : ''}`
                             : `${filteredAssets().length}${allAssets().length ? ` / ${allAssets().length}` : ''}`}
@@ -442,7 +442,7 @@ export const DashboardBody: Component<{
                 <Show when={view() === 'members'}>
                     <div class="flex items-center gap-2 mb-3 mx-1">
                         <input
-                            class="flex-1 min-w-0 bg-surface border border-text/10 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
+                            class="flex-1 min-w-0 bg-surface border border-text/25 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
                             type="search"
                             placeholder="Search students…"
                             value={memberQuery()}
@@ -452,8 +452,8 @@ export const DashboardBody: Component<{
                             type="button"
                             class="shrink-0 px-3 py-2 border rounded-sm font-mono text-xs tracking-widest uppercase transition-colors"
                             classList={{
-                                'bg-accent border-accent text-text': inCenterOnly(),
-                                'border-text/10 text-text/50 hover:text-text hover:border-accent/40': !inCenterOnly(),
+                                'bg-accent border-accent text-text font-semibold': inCenterOnly(),
+                                'bg-surface border-text/25 text-text/80 hover:text-text hover:border-accent/60': !inCenterOnly(),
                             }}
                             onClick={() => setInCenterOnly(v => !v)}
                             title="Show only students currently in the center"
@@ -462,7 +462,7 @@ export const DashboardBody: Component<{
                         </button>
                         <button
                             type="button"
-                            class="shrink-0 px-3 py-2 border border-text/10 rounded-sm font-mono text-xs tracking-widest uppercase text-text/50 hover:text-text hover:border-accent/40 disabled:opacity-40"
+                            class="shrink-0 px-3 py-2 bg-surface border border-text/25 rounded-sm font-mono text-xs tracking-widest uppercase text-text/80 hover:text-text hover:border-accent/60 disabled:opacity-40"
                             onClick={() => navigate('/admin/print-qr')}
                             disabled={allMembers().length === 0}
                         >
@@ -474,7 +474,7 @@ export const DashboardBody: Component<{
                 <Show when={view() === 'assets'}>
                     <div class="flex items-center gap-2 mb-3 mx-1">
                         <input
-                            class="flex-1 min-w-0 bg-surface border border-text/10 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
+                            class="flex-1 min-w-0 bg-surface border border-text/25 rounded-sm px-3 py-2 font-mono text-sm text-text outline-none focus:border-accent"
                             type="search"
                             placeholder="Search assets…"
                             value={assetQuery()}
@@ -483,7 +483,7 @@ export const DashboardBody: Component<{
                     </div>
                 </Show>
 
-                <div class="flex-1 overflow-y-auto min-h-0 border border-text/8 rounded-sm p-2 flex flex-col gap-1.5 bg-bg/40">
+                <div class="flex-1 overflow-y-auto min-h-0 border border-text/20 rounded-sm p-2 flex flex-col gap-1.5 bg-bg/50">
                     {view() === 'members'
                         ? (
                             <Show
@@ -498,7 +498,7 @@ export const DashboardBody: Component<{
                                     when={pagedMembers().length > 0}
                                     fallback={
                                         <div class="flex-1 flex items-center justify-center">
-                                            <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+                                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase">
                                                 {memberQuery().trim() || inCenterOnly() ? 'No matches' : 'No members yet'}
                                             </span>
                                         </div>
@@ -533,7 +533,7 @@ export const DashboardBody: Component<{
                                     when={pagedAssets().length > 0}
                                     fallback={
                                         <div class="flex-1 flex items-center justify-center">
-                                            <span class="font-mono text-xs text-text/25 tracking-widest uppercase">
+                                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase">
                                                 {assetQuery().trim() ? 'No matches' : 'No assets yet'}
                                             </span>
                                         </div>
@@ -576,33 +576,33 @@ export const DashboardBody: Component<{
                 <div class="flex flex-col">
                     <div class="mb-8">
                         <h2 class="font-mono font-bold text-xl tracking-[0.12em] text-text uppercase">Add Member</h2>
-                        <p class="font-mono text-xs text-text/40 tracking-wide mt-1">Add another user to the organization</p>
+                        <p class="font-mono text-xs text-text/75 tracking-wide mt-1">Add another user to the organization</p>
                     </div>
-                    <div class="border border-text/8 rounded-sm p-6 bg-surface">
+                    <div class="border border-text/20 rounded-sm p-6 bg-surface">
                         <AddMemberForm orgId={orgId()} onAdd={handleAddMember} />
                     </div>
                 </div>
 
-                <div class="h-px bg-text/8 mx-4 my-20" />
+                <div class="h-px bg-text/15 mx-4 my-20" />
 
                 <div class="flex flex-col">
                     <div class="mb-8">
                         <h2 class="font-mono font-bold text-xl tracking-[0.12em] text-text uppercase">Add Asset</h2>
-                        <p class="font-mono text-xs text-text/40 tracking-wide mt-1">Register a new asset for the organization</p>
+                        <p class="font-mono text-xs text-text/75 tracking-wide mt-1">Register a new asset for the organization</p>
                     </div>
-                    <div class="border border-text/8 rounded-sm p-6 bg-surface">
+                    <div class="border border-text/20 rounded-sm p-6 bg-surface">
                         <AddAssetForm orgId={orgId()} onAdd={handleAddAsset} />
                     </div>
                 </div>
 
-                <div class="h-px bg-text/8 mx-4 my-10" />
+                <div class="h-px bg-text/15 mx-4 my-10" />
 
                 <div class="flex flex-col">
                     <div class="mb-8">
                         <h2 class="font-mono font-bold text-xl tracking-[0.12em] text-text uppercase">Import Assets CSV</h2>
-                        <p class="font-mono text-xs text-text/40 tracking-wide mt-1">Bulk-add assets after the organization is created</p>
+                        <p class="font-mono text-xs text-text/75 tracking-wide mt-1">Bulk-add assets after the organization is created</p>
                     </div>
-                    <div class="border border-text/8 rounded-sm p-6 bg-surface">
+                    <div class="border border-text/20 rounded-sm p-6 bg-surface">
                         <AddAssetsCsvForm orgId={orgId()} onAddCsv={handleAddAssetsCsv} />
                     </div>
                 </div>

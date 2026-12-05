@@ -31,7 +31,7 @@ interface InputProps {
 }
 
 export const inputBase = `
-	w-full bg-surface border rounded-sm px-6 py-7
+	w-full bg-surface border border-text/25 rounded-sm px-6 py-7
 	text-text outline-none
 	transition-all duration-150
 	disabled:opacity-45 disabled:cursor-not-allowed

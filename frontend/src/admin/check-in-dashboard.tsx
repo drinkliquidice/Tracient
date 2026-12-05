@@ -29,7 +29,7 @@ const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const NoOrganizationView: Component = () => (
     <div class="flex-1 flex flex-col items-center justify-center gap-3">
         <h2 class="text-2xl font-bold">No organization found</h2>
-        <p class="font-mono text-sm text-text/60">Please create an organization first.</p>
+        <p class="font-mono text-sm text-text/80">Please create an organization first.</p>
         <a href="/admin/organization/create" class="px-6 py-4 bg-accent text-text rounded hover:bg-accent/90 transition-colors">
             Create Organization
         </a>
@@ -71,7 +71,7 @@ const MemberRow: Component<{
     const canSignOut = () => !busy() && !signedOutToday();
 
     return (
-        <div class="flex items-center gap-3 px-4 py-3 mx-1 bg-surface border border-text/8 rounded-sm">
+        <div class="flex items-center gap-3 px-4 py-3 mx-1 bg-surface border border-text/20 rounded-sm">
             <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                 <div class="flex items-center gap-2">
                     <span class="font-mono text-sm tracking-wide text-text truncate">
@@ -81,22 +81,22 @@ const MemberRow: Component<{
                         class="w-1.5 h-1.5 rounded-full shrink-0"
                         classList={{
                             'bg-accent': online(),
-                            'bg-text/20': !online(),
+                            'bg-text/35': !online(),
                         }}
                         title={online() ? 'Signed in' : 'Signed out'}
                     />
                 </div>
-                <span class="font-mono text-xs text-text/35 tracking-wide">
+                <span class="font-mono text-xs text-text/75 tracking-wide">
                     {formatActivity(props.member)}
                 </span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <button
                     type="button"
-                    class="px-3 py-2 border border-text/10 rounded-sm font-mono text-xs tracking-widest uppercase transition-colors disabled:opacity-40"
+                    class="px-3 py-2 border border-text/25 rounded-sm font-mono font-semibold text-xs tracking-widest uppercase transition-colors disabled:opacity-40"
                     classList={{
-                        'text-accent border-accent/40 hover:bg-accent/10': canSignIn(),
-                        'text-text/40': !canSignIn(),
+                        'text-blue-300 border-accent/60 hover:bg-accent/15': canSignIn(),
+                        'text-text/50': !canSignIn(),
                     }}
                     onClick={props.onSignIn}
                     disabled={!canSignIn()}
@@ -106,10 +106,10 @@ const MemberRow: Component<{
                 </button>
                 <button
                     type="button"
-                    class="px-3 py-2 border border-text/10 rounded-sm font-mono text-xs tracking-widest uppercase transition-colors disabled:opacity-40"
+                    class="px-3 py-2 border border-text/25 rounded-sm font-mono font-semibold text-xs tracking-widest uppercase transition-colors disabled:opacity-40"
                     classList={{
-                        'text-text/70 hover:text-text hover:border-text/30': canSignOut(),
-                        'text-text/40': !canSignOut(),
+                        'text-text/85 hover:text-text hover:border-text/50': canSignOut(),
+                        'text-text/50': !canSignOut(),
                     }}
                     onClick={props.onSignOut}
                     disabled={!canSignOut()}
@@ -206,11 +206,11 @@ const CheckInBody: Component<{
                     <h1 class="font-mono font-bold text-3xl tracking-[0.12em] text-text uppercase">
                         {props.meta.name}
                     </h1>
-                    <p class="font-mono text-xs text-text/40 tracking-wide mt-1">
+                    <p class="font-mono text-xs text-text/75 tracking-wide mt-1">
                         Manual check-in dashboard · once per day
                     </p>
                 </div>
-                <span class="font-mono text-xs text-text/30">
+                <span class="font-mono text-xs font-semibold text-text/75">
                     {filteredMembers().length}
                     {(query().trim() || letter()) ? ` / ${members.length}` : ''}
                 </span>
@@ -218,7 +218,7 @@ const CheckInBody: Component<{
 
             <div class="flex flex-col gap-3 mb-4 px-1">
                 <input
-                    class="w-full bg-surface border border-text/10 rounded-sm px-3 py-2.5 font-mono text-sm text-text outline-none focus:border-accent"
+                    class="w-full bg-surface border border-text/25 rounded-sm px-3 py-2.5 font-mono text-sm text-text outline-none focus:border-accent"
                     type="search"
                     placeholder="Search members…"
                     value={query()}
@@ -230,8 +230,8 @@ const CheckInBody: Component<{
                         type="button"
                         class="px-2.5 py-1.5 font-mono text-xs tracking-widest uppercase border rounded-sm transition-colors"
                         classList={{
-                            'bg-accent border-accent text-text': letter() === null,
-                            'border-text/10 text-text/40 hover:text-text/70': letter() !== null,
+                            'bg-accent border-accent text-text font-bold': letter() === null,
+                            'bg-surface border-text/25 text-text/80 hover:text-text hover:border-accent/60': letter() !== null,
                         }}
                         onClick={() => setLetter(null)}
                     >
@@ -245,9 +245,9 @@ const CheckInBody: Component<{
                                     type="button"
                                     class="w-8 h-8 font-mono text-xs tracking-widest uppercase border rounded-sm transition-colors"
                                     classList={{
-                                        'bg-accent border-accent text-text': letter() === l,
-                                        'border-text/10 text-text/70 hover:border-accent/40': letter() !== l && enabled(),
-                                        'border-text/5 text-text/15 cursor-not-allowed': !enabled(),
+                                        'bg-accent border-accent text-text font-bold': letter() === l,
+                                        'bg-surface border-text/25 text-text/85 hover:text-text hover:border-accent/60': letter() !== l && enabled(),
+                                        'bg-surface/40 border-text/12 text-text/35 cursor-not-allowed': !enabled(),
                                     }}
                                     disabled={!enabled()}
                                     onClick={() => setLetter(prev => prev === l ? null : l)}
@@ -261,15 +261,15 @@ const CheckInBody: Component<{
             </div>
 
             <Show when={error()}>
-                <p class="font-mono text-xs text-red-400/80 tracking-wide mb-3 px-1">{error()}</p>
+                <p class="font-mono text-xs text-red-400 tracking-wide mb-3 px-1">{error()}</p>
             </Show>
 
-            <div class="flex-1 overflow-y-auto min-h-0 border border-text/8 rounded-sm p-2 flex flex-col gap-1.5 bg-bg/40">
+            <div class="flex-1 overflow-y-auto min-h-0 border border-text/20 rounded-sm p-2 flex flex-col gap-1.5 bg-bg/50">
                 <Show
                     when={members.length > 0}
                     fallback={
                         <div class="flex-1 flex items-center justify-center">
-                            <span class="font-mono text-xs text-text/25 tracking-widest uppercase">No members yet</span>
+                            <span class="font-mono text-xs text-text/70 tracking-widest uppercase">No members yet</span>
                         </div>
                     }
                 >
@@ -277,7 +277,7 @@ const CheckInBody: Component<{
                         when={filteredMembers().length > 0}
                         fallback={
                             <div class="flex-1 flex items-center justify-center">
-                                <span class="font-mono text-xs text-text/25 tracking-widest uppercase">No matches</span>
+                                <span class="font-mono text-xs text-text/70 tracking-widest uppercase">No matches</span>
                             </div>
                         }
                     >
