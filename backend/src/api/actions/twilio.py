@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import datetime
 import asyncio
 import logging
 from fastapi import APIRouter, HTTPException, Query
@@ -13,6 +13,7 @@ from src.users.attendance import (
     scan_cooldown_remaining,
     settle_day_rollover,
 )
+from src.users.history import record_attendance_sign_in, record_attendance_sign_out
 from src.notifs.twillo import send_sms
 from src.notifs.email import email_configured, send_email
 from utils import to_iso_eastern
@@ -26,16 +27,6 @@ def _happened_today(dt: datetime | None, now: datetime) -> bool:
     if dt is None:
         return False
     return eastern_date(dt) == eastern_date(now)
-
-
-def _eastern_date(dt: datetime) -> date:
-    return ensure_aware_utc(dt).astimezone(TZ).date()
-
-
-def _happened_today(dt: datetime | None, now: datetime) -> bool:
-    if dt is None:
-        return False
-    return _eastern_date(dt) == _eastern_date(now)
 
 
 def _apply_action(member: MemberUser, action: str, now: datetime) -> None:
@@ -133,6 +124,11 @@ async def member_tap(
     _enforce_once_per_day(member, action, now)
     _apply_action(member, action, now)
     await member.save()
+
+    if action == "in":
+        await record_attendance_sign_in(member, now)
+    else:
+        await record_attendance_sign_out(member, now)
 
     await _notify_sign_action(member, action, now)
 

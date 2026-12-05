@@ -5,6 +5,7 @@ logger = logging.getLogger(__name__)
 from fastapi import HTTPException
 from utils import APIRequestModel
 from src.users.datadef import MemberUser, ContactSubDocument
+from src.users.history import delete_member_record
 from src.organizations.datadef import OrganizationDocument
 from src.users.create import ContactInput
 from src.organizations.interface import OrganizationMemberData, member_to_interface
@@ -38,6 +39,10 @@ async def update_member(form: UpdateMemberForm) -> OrganizationMemberData | None
                 logger.error(f"Failed to remove member from org, restoring member document: {pull_err}", exc_info=True)
                 await member.insert()
                 raise HTTPException(HTTPStatus.INTERNAL_SERVER_ERROR, detail="Failed to delete member")
+            try:
+                await delete_member_record(form.member_id)
+            except Exception as hist_err:
+                logger.error(f"Failed to delete member history record: {hist_err}", exc_info=True)
             return None
 
         contacts = [

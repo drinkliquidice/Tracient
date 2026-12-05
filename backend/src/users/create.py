@@ -7,6 +7,7 @@ from fastapi import HTTPException
 
 from utils import APIRequestModel
 from src.users.datadef import MemberUser, ContactSubDocument
+from src.users.history import ensure_member_record
 from src.organizations.datadef import OrganizationDocument
 from src.organizations.interface import OrganizationMemberData, member_to_interface
 
@@ -80,5 +81,10 @@ async def create_new_member(form: NewMemberForm) -> OrganizationMemberData:
         logger.error(f"Failed to add member to org: {e}", exc_info=True)
         await member_doc.delete()
         raise HTTPException(HTTPStatus.INTERNAL_SERVER_ERROR, detail="Failed to add member to organization")
+
+    try:
+        await ensure_member_record(member_doc)
+    except Exception as e:
+        logger.error(f"Failed to create member history record: {e}", exc_info=True)
 
     return await member_to_interface(member_doc)

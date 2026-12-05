@@ -127,6 +127,14 @@ async def parse_csv_and_add_members(csv_bytes: bytes) -> list[str]:
         raise RuntimeError("Members CSV must contain at least one member")
 
     await MemberUser.insert_many(members)
+    try:
+        from src.users.datadef import MemberRecord
+        await MemberRecord.insert_many([
+            MemberRecord.assemble(m.id, m.name) for m in members
+        ])
+    except Exception:
+        # History docs are also created lazily on first attendance/borrow
+        pass
     return [m.id for m in members]
 
 

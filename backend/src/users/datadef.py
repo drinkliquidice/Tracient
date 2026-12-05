@@ -37,7 +37,7 @@ class BorrowedAssetRecord(BaseModel):
 
 
 class MemberRecord(Document):
-    """Historical attendance and borrow log for a member. Not wired into flows yet."""
+    """Historical attendance and borrow log for a member (one doc per member)."""
 
     member_id: PydanticObjectId
     name: str
