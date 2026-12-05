@@ -18,6 +18,7 @@ from src.organizations.interface import (
     list_assets,
     list_members,
 )
+from src.users.history import MemberHistoryData, get_member_history
 
 admin_pages_router = APIRouter(prefix="/api/admin")
 
@@ -80,6 +81,14 @@ async def get_member(
     current_user: AdminUser = Depends(get_current_user),
 ) -> OrganizationMemberData:
     return await get_member_detail(current_user, member_id)
+
+
+@admin_pages_router.get("/members/{member_id}/history")
+async def get_member_history_page(
+    member_id: str,
+    current_user: AdminUser = Depends(get_current_user),
+) -> MemberHistoryData:
+    return await get_member_history(current_user, member_id)
 
 
 @admin_pages_router.get("/assets")

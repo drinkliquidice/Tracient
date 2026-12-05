@@ -9,6 +9,7 @@ from src.assets.datadef import AssetDocument
 from src.assets.groups import find_group_for_asset, load_group_copies
 from src.organizations.datadef import OrganizationDocument
 from src.users.datadef import MemberUser
+from src.users.history import record_asset_check_in, record_asset_check_out
 from beanie import PydanticObjectId
 from beanie.operators import In
 
@@ -138,6 +139,16 @@ async def circulate_asset(form: AssetCirculationForm, admin: AdminUser) -> Circu
                     exc_info=True,
                 )
             raise HTTPException(HTTPStatus.INTERNAL_SERVER_ERROR, detail="Failed to update member asset list")
+
+        if form.check_out:
+            await record_asset_check_out(
+                member,
+                asset_id=asset.id,
+                asset_name=group.name,
+                at=form.time,
+            )
+        else:
+            await record_asset_check_in(member, asset_id=asset.id, at=form.time)
     elif not form.check_out:
         logger.warning(
             "Checked in asset %s with no member holding it; asset state updated only",

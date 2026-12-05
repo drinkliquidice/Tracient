@@ -113,6 +113,28 @@ export interface SignInResponse {
     lastSignIn?: string | null;
 }
 
+export interface AttendanceHistoryItem {
+    signInTime: string;
+    signOutTime: string | null;
+}
+
+export interface BorrowHistoryItem {
+    assetId: string;
+    assetName: string;
+    checkOutTime: string;
+    checkInTime: string | null;
+}
+
+export interface MemberHistoryData {
+    memberId: string;
+    name: string;
+    currentlyInCenter: boolean;
+    lastSignIn: string | null;
+    lastSignOut: string | null;
+    attendance: AttendanceHistoryItem[];
+    borrowedAssets: BorrowHistoryItem[];
+}
+
 export const emptyContact = (): MemberContactData => ({
     name: '',
     email: '',

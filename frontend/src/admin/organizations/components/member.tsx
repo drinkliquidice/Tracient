@@ -1,5 +1,6 @@
 import { Component, createEffect, createSignal, For, Show } from "solid-js";
 import { createStore, reconcile, unwrap } from "solid-js/store";
+import { A } from "@solidjs/router";
 import {
     AddMemberFormData,
     emptyContact,
@@ -157,12 +158,20 @@ export const MemberModal: Component<{
                     <span class="font-mono font-bold text-sm tracking-widest text-text uppercase">
                         {formatLastFirst(props.member.name)}
                     </span>
-                    <button
-                        class="font-mono text-xs tracking-widest text-text/40 hover:text-text transition-colors uppercase"
-                        onClick={props.onClose}
-                    >
-                        Close
-                    </button>
+                    <div class="flex items-center gap-4">
+                        <A
+                            href={`/admin/history/${props.member.id}`}
+                            class="font-mono text-xs tracking-widest text-accent hover:text-accent/80 transition-colors uppercase"
+                        >
+                            History
+                        </A>
+                        <button
+                            class="font-mono text-xs tracking-widest text-text/40 hover:text-text transition-colors uppercase"
+                            onClick={props.onClose}
+                        >
+                            Close
+                        </button>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-0">

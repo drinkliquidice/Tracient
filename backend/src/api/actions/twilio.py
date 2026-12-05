@@ -12,6 +12,7 @@ from src.users.attendance import (
     is_signed_in,
     settle_day_rollover,
 )
+from src.users.history import record_attendance_sign_in, record_attendance_sign_out
 from src.notifs.twillo import send_sms
 from src.notifs.email import email_configured, send_email
 from utils import to_iso_eastern
@@ -114,6 +115,11 @@ async def member_tap(
     _enforce_once_per_day(member, action, now)
     _apply_action(member, action, now)
     await member.save()
+
+    if action == "in":
+        await record_attendance_sign_in(member, now)
+    else:
+        await record_attendance_sign_out(member, now)
 
     await _notify_sign_action(member, action, now)
 

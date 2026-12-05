@@ -63,10 +63,14 @@ async def settle_day_rollover(
     now: datetime | None = None,
 ) -> int:
     """Persist overnight sign-outs. Returns how many members were updated."""
+    from src.users.history import record_attendance_sign_out
+
     now = now or eastern_now()
     updated = 0
     for member in members:
         if apply_day_rollover_sign_out(member, now):
             await member.save()
+            if member.sign_out_time is not None:
+                await record_attendance_sign_out(member, member.sign_out_time)
             updated += 1
     return updated
